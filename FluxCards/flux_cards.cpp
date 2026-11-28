@@ -31,7 +31,7 @@ int main()
 {
 
 	// Get a different random number each time the program runs
-	srand(time(0));
+	srand(static_cast<unsigned int>(time(0)));
 	//create a vector of pointers to a card struct
 	//in real life we do not make copies of cards as we play, so it makes sense to use pointers
 	vector<Card*> flux_deck;
@@ -70,7 +70,8 @@ void play_game(vector <Card*>& flux_deck) {
 }
 
 int get_card_value(char the_card_value) {
-	int int_value;
+	int int_value = 0;
+
 	switch (the_card_value) {
 	case 'A':
 		int_value = 1 ;
