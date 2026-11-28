@@ -109,7 +109,7 @@ void create_deck(vector <Card*>& flux_deck) {
 void test_shuffle(vector <Card*>& flux_deck) {
 	//notice the two different ways of writing the values of the cards
 	for (int i = 0; i < 5; i++) {
-		cout << flux_deck[i]->value << " of " << (*flux_deck[i]).suit << " with a " << (*flux_deck[i]).charge << " charge" << endl;
+		cout << flux_deck[i]->value << " of " << (*flux_deck[i]).suit << " with a " << (flux_deck[i]->charge ? "Positive" : "Negative") << " charge" << endl;
 	}
 }
 
