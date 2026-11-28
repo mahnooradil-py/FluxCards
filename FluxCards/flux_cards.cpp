@@ -38,6 +38,8 @@ int main()
 
 	//populate the vector with cards
 	create_deck(flux_deck);
+	
+	cout << "Total cards: " << flux_deck.size() << endl;
 
 	//shuffle the cards
 	cout << "Before Shuffle" << endl;
