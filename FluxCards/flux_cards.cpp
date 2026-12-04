@@ -99,7 +99,7 @@ void create_deck(vector <Card*>& flux_deck) {
 
 	for (int i = 0; i < 50; i++) {
 
-		value = get_value();
+		value = 'A' + (i / 2) % 5;
 		suit = get_suit();
 		charge = get_charge(i);
 
