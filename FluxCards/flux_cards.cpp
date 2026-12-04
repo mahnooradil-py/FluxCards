@@ -6,7 +6,7 @@
 #include <ctime>   // Needed for time()
 #include <vector> //need for vectors
 #include <algorithm> //needed for the random shuffle
-
+#include <set>
 
 using namespace std;
 
@@ -40,6 +40,9 @@ int main()
 	create_deck(flux_deck);
 	
 	cout << "Total cards: " << flux_deck.size() << endl;
+	set<string> unique_cards;
+	cout << "Unique cards: " << unique_cards.size() << endl;
+
 
 	//shuffle the cards
 	cout << "Before Shuffle" << endl;
@@ -95,12 +98,13 @@ int get_card_value(char the_card_value) {
 void create_deck(vector <Card*>& flux_deck) {
 	bool charge;
 	string suit;
+	string suits[5] = { "Mercury", "Venus", "Mars", "Jupiter", "Saturn" };
 	char value;
 
 	for (int i = 0; i < 50; i++) {
 
 		value = 'A' + (i / 2) % 5;
-		suit = get_suit();
+		suit = suits[i / 10];
 		charge = get_charge(i);
 
 		//put a new card on the heap and assign it to a pointer
