@@ -41,6 +41,11 @@ int main()
 	
 	cout << "Total cards: " << flux_deck.size() << endl;
 	set<string> unique_cards;
+
+	for (Card* card : flux_deck) {
+		unique_cards.insert(string(1, card->value) + card->suit
+			+ (card->charge ? "Positive" : "Negative"));
+	}
 	cout << "Unique cards: " << unique_cards.size() << endl;
 
 
