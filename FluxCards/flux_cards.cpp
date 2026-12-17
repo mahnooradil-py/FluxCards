@@ -53,12 +53,6 @@ int main()
 	
 	cout << "Unique cards: " << unique_cards.size() << endl;
 
-
-	//shuffle the cards
-	cout << "Before Shuffle" << endl;
-	//test with the first few
-	test_shuffle(flux_deck);
-
 	shuffle_cards(flux_deck);
 
 	for (int i = 0; i < flux_deck.size(); i++) {
@@ -79,8 +73,7 @@ int main()
 			<< (card->charge ? "Positive" : "Negative")
 			<< " charge" << endl;
 	}
-	cout << "After Shuffle" << endl;
-	test_shuffle(flux_deck);
+
 	play_game(flux_deck);
 }
 
