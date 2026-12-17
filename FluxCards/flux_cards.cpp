@@ -7,6 +7,7 @@
 #include <vector> //need for vectors
 #include <algorithm> //needed for the random shuffle
 #include <set>
+#include <random>
 
 using namespace std;
 
@@ -46,6 +47,7 @@ int main()
 		unique_cards.insert(string(1, card->value) + card->suit
 			+ (card->charge ? "Positive" : "Negative"));
 	}
+	
 	cout << "Unique cards: " << unique_cards.size() << endl;
 
 
@@ -127,7 +129,9 @@ void test_shuffle(vector <Card*>& flux_deck) {
 
 //we send in a vector of points - no need to return a value
 void shuffle_cards(vector <Card*>& flux_deck) {
-	random_shuffle(flux_deck.begin(), flux_deck.end());
+	random_device rd;
+	mt19937 generator(rd());
+	shuffle(flux_deck.begin(), flux_deck.end(), generator);
 }
 
 //return the value for each card
