@@ -39,7 +39,10 @@ int main()
 
 	//populate the vector with cards
 	create_deck(flux_deck);
-	
+
+	vector<Card*> human_hand;
+	vector<Card*> computer_hand;
+
 	cout << "Total cards: " << flux_deck.size() << endl;
 	set<string> unique_cards;
 
@@ -57,6 +60,17 @@ int main()
 	test_shuffle(flux_deck);
 
 	shuffle_cards(flux_deck);
+
+	for (int i = 0; i < flux_deck.size(); i++) {
+		if (i % 2 == 0) {
+			human_hand.push_back(flux_deck[i]);
+			}
+		else {
+			computer_hand.push_back(flux_deck[i]);
+		}
+	}
+	cout << "Human hand: " << human_hand.size() << endl;
+	cout << "Computer hand: " << computer_hand.size() << endl;
 	cout << "After Shuffle" << endl;
 	test_shuffle(flux_deck);
 	play_game(flux_deck);
