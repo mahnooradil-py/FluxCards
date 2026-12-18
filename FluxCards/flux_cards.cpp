@@ -93,6 +93,8 @@ int main()
 	}
 
 	cout << "You selected card number: " << choice << endl;
+	Card* selected_card = human_hand[choice - 1];
+	cout << "Selected card value: " << selected_card->value << endl;
 
 	play_game(flux_deck);
 }
