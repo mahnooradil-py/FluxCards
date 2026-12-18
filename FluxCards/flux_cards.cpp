@@ -81,6 +81,11 @@ int main()
 	cout << "\nSelect a card number: ";
 	cin >> choice;
 
+	if (cin.fail() || choice < 1 || choice > static_cast<int>(human_hand.size())) {
+		cout << "Invalid card number!" << endl;
+		return 0;
+	}
+
 	cout << "You selected card number: " << choice << endl;
 
 	play_game(flux_deck);
