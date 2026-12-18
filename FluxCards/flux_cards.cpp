@@ -66,12 +66,15 @@ int main()
 	cout << "Human hand: " << human_hand.size() << endl;
 	cout << "Computer hand: " << computer_hand.size() << endl;
 	cout << "\nYour available cards: " << endl;
+	
+	int card_number = 1;
 
 	for (Card* card : human_hand) {
-		cout << card->value << " of  " << card->suit
+		cout << card_number << ". " << card->value << " of  " << card->suit
 			<< " with a "
 			<< (card->charge ? "Positive" : "Negative")
 			<< " charge" << endl;
+		card_number++;
 	}
 
 	play_game(flux_deck);
