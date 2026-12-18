@@ -8,6 +8,7 @@
 #include <algorithm> //needed for the random shuffle
 #include <set>
 #include <random>
+#include <limits>
 
 using namespace std;
 
@@ -81,9 +82,14 @@ int main()
 	cout << "\nSelect a card number: ";
 	cin >> choice;
 
-	if (cin.fail() || choice < 1 || choice > static_cast<int>(human_hand.size())) {
-		cout << "Invalid card number!" << endl;
-		return 0;
+	while (cin.fail() || choice < 1 || choice > static_cast<int>(human_hand.size())) {
+		if (cin.eof()) {
+			return 0;
+		}
+		cin.clear();
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		cout << "Invalid card number! Please try again: ";
+		cin >> choice;
 	}
 
 	cout << "You selected card number: " << choice << endl;
