@@ -76,6 +76,12 @@ int main()
 			<< " charge" << endl;
 		card_number++;
 	}
+	int choice = 0;
+
+	cout << "\nSelect a card number: ";
+	cin >> choice;
+
+	cout << "You selected card number: " << choice << endl;
 
 	play_game(flux_deck);
 }
