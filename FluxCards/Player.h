@@ -1,7 +1,10 @@
 #pragma once
 class Player
 {
-public:
+private:
 	int score = 0;
+
+public:
+	int getScore() const;
 };
 
