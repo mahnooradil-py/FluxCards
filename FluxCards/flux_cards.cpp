@@ -10,6 +10,8 @@
 #include <random>
 #include <limits>
 #include "Player.h"
+#include "HumanPlayer.h"
+#include "ComputerPlayer.h"
 
 using namespace std;
 
@@ -35,11 +37,13 @@ int main()
 
 	// Get a different random number each time the program runs
 	srand(static_cast<unsigned int>(time(0)));
-	Player human;
+	HumanPlayer human;
+	ComputerPlayer computer;
 	cout << "Human score: " << human.getScore() << endl;
 
 	human.addScore(1);
 	cout << "Updated human score: " << human.getScore() << endl;
+	cout << "Computer score: " << computer.getScore() << endl;
 	//create a vector of pointers to a card struct
 	//in real life we do not make copies of cards as we play, so it makes sense to use pointers
 	vector<Card*> flux_deck;
