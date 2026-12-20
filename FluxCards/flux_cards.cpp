@@ -37,6 +37,9 @@ int main()
 	srand(static_cast<unsigned int>(time(0)));
 	Player human;
 	cout << "Human score: " << human.getScore() << endl;
+
+	human.addScore(1);
+	cout << "Updated human score: " << human.getScore() << endl;
 	//create a vector of pointers to a card struct
 	//in real life we do not make copies of cards as we play, so it makes sense to use pointers
 	vector<Card*> flux_deck;

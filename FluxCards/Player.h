@@ -6,5 +6,6 @@ private:
 
 public:
 	int getScore() const;
+	void addScore(int points);
 };
 
