@@ -12,14 +12,9 @@
 #include "Player.h"
 #include "HumanPlayer.h"
 #include "ComputerPlayer.h"
+#include "Card.h"
 
 using namespace std;
-
-struct Card {
-	char value;
-	string suit;
-	bool charge;
-};
 
 bool get_charge(int counter);
 string get_suit();
@@ -41,8 +36,6 @@ int main()
 	ComputerPlayer computer;
 	cout << "Human score: " << human.getScore() << endl;
 
-	human.addScore(1);
-	cout << "Updated human score: " << human.getScore() << endl;
 	cout << "Computer score: " << computer.getScore() << endl;
 
 	Player* currentPlayer = &human;
