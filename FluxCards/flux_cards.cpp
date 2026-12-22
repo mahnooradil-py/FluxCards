@@ -79,12 +79,21 @@ int main()
 	}
 
 	currentPlayer = &computer;
-	currentPlayer->pickCard(computer_hand);
+	Card* computer_card = currentPlayer->pickCard(computer_hand);
+
+	if (computer_card == nullptr) {
+		return 0;
+	}
 
 	cout << "Your selected card: " << selected_card->value
 	<< " of " << selected_card->suit << " with a "
 	<< (selected_card->charge ? "Positive" : "Negative")
 	<< " charge" << endl;
+
+	cout << "Computer selected card: " << computer_card->value
+		<< " of " << computer_card->suit << " with a "
+		<< (computer_card->charge ? "Positive" : "Negative")
+		<< " charge" << endl;
 
 	play_game(flux_deck);
 }
