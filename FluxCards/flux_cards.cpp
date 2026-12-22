@@ -77,32 +77,6 @@ int main()
 	currentPlayer = &computer;
 	currentPlayer->pickCard(computer_hand);
 
-	cout << "\nYour available cards: " << endl;
-	
-	int card_number = 1;
-
-	for (Card* card : human_hand) {
-		cout << card_number << ". " << card->value << " of  " << card->suit
-			<< " with a "
-			<< (card->charge ? "Positive" : "Negative")
-			<< " charge" << endl;
-		card_number++;
-	}
-	int choice = 0;
-
-	cout << "\nSelect a card number: ";
-	cin >> choice;
-
-	while (cin.fail() || choice < 1 || choice > static_cast<int>(human_hand.size())) {
-		if (cin.eof()) {
-			return 0;
-		}
-		cin.clear();
-		cin.ignore(numeric_limits<streamsize>::max(), '\n');
-		cout << "Invalid card number! Please try again: ";
-		cin >> choice;
-	}
-
 	cout << "You selected card number: " << choice << endl;
 	Card* selected_card = human_hand[choice - 1];
 	cout << "Your selected card: " << selected_card->value
