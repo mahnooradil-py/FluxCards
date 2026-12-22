@@ -72,13 +72,15 @@ int main()
 	cout << "Computer hand: " << computer_hand.size() << endl;
 
 	Player* currentPlayer = &human;
-	currentPlayer->pickCard(human_hand);
+	Card* selected_card = currentPlayer->pickCard(human_hand);
+
+	if (selected_card == nullptr) {
+		return 0;
+	}
 
 	currentPlayer = &computer;
 	currentPlayer->pickCard(computer_hand);
 
-	cout << "You selected card number: " << choice << endl;
-	Card* selected_card = human_hand[choice - 1];
 	cout << "Your selected card: " << selected_card->value
 	<< " of " << selected_card->suit << " with a "
 	<< (selected_card->charge ? "Positive" : "Negative")

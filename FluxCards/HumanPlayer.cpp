@@ -19,17 +19,19 @@ Card* HumanPlayer::pickCard(const std::vector<Card*>& hand)
 
 	int choice = 0;
 
-	cout << "\nSelect a card number: ";
-	cin >> choice;
+	std::cout << "\nSelect a card number: ";
+	std::cin >> choice;
 
-	while (cin.fail() || choice < 1 || choice > static_cast<int>(human_hand.size())) {
-		if (cin.eof()) {
-			return 0;
+	while (std::cin.fail() || choice < 1 || choice > static_cast<int>(hand.size())) {
+		if (std::cin.eof()) {
+			return nullptr;
 		}
-		cin.clear();
-		cin.ignore(numeric_limits<streamsize>::max(), '\n');
-		cout << "Invalid card number! Please try again: ";
-		cin >> choice;
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+		std::cout << "Invalid card number! Please try again: ";
+		std::cin >> choice;
 	}
-	return nullptr;
+
+	std::cout << "You selected card number: " << choice << std::endl;
+	return hand[choice -1];
 }
