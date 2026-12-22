@@ -4,6 +4,6 @@
 class ComputerPlayer : public Player
 {
 public:
-	void pickCard() override;
+	Card* pickCard(const std::vector<Card*>& hand) override;
 };
 

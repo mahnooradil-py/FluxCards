@@ -38,12 +38,6 @@ int main()
 
 	cout << "Computer score: " << computer.getScore() << endl;
 
-	Player* currentPlayer = &human;
-	currentPlayer->pickCard();
-
-	currentPlayer = &computer;
-	currentPlayer->pickCard();
-
 	//create a vector of pointers to a card struct
 	//in real life we do not make copies of cards as we play, so it makes sense to use pointers
 	vector<Card*> flux_deck;
@@ -76,6 +70,13 @@ int main()
 	}
 	cout << "Human hand: " << human_hand.size() << endl;
 	cout << "Computer hand: " << computer_hand.size() << endl;
+
+	Player* currentPlayer = &human;
+	currentPlayer->pickCard(human_hand);
+
+	currentPlayer = &computer;
+	currentPlayer->pickCard(computer_hand);
+
 	cout << "\nYour available cards: " << endl;
 	
 	int card_number = 1;

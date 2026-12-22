@@ -1,7 +1,8 @@
 #include "HumanPlayer.h"
 #include <iostream>
 
-void HumanPlayer::pickCard()
+Card* HumanPlayer::pickCard(const std::vector<Card*>& hand)
 {
 	std::cout << "Human is selecting a card." << std::endl;
+	return nullptr;
 }

@@ -1,7 +1,8 @@
 #include "ComputerPlayer.h"
 #include <iostream>
 
-void ComputerPlayer::pickCard()
+Card* ComputerPlayer::pickCard(const std::vector<Card*>& hand)
 {
 	std::cout << "Computer is selecting a card." << std::endl;
+	return nullptr;
 }

@@ -1,4 +1,7 @@
 #pragma once
+#include "Card.h"
+#include <vector>
+
 class Player
 {
 private:
@@ -7,6 +10,6 @@ private:
 public:
 	int getScore() const;
 	void addScore(int points);
-	virtual void pickCard() = 0;
+	virtual Card* pickCard(const std::vector<Card*>& hand) = 0;
 };
 
