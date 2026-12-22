@@ -22,7 +22,7 @@ char get_value();
 void create_deck(vector <Card*>& flux_deck);
 void shuffle_cards(vector <Card*>& flux_deck);
 void test_shuffle(vector <Card*>& flux_deck); //this function is only for demo purposes
-void play_game(vector <Card*>& flux_deck);
+void play_game(Card* human_card, Card* computer_card);
 int get_card_value(char card_value);
 
 
@@ -95,12 +95,10 @@ int main()
 		<< (computer_card->charge ? "Positive" : "Negative")
 		<< " charge" << endl;
 
-	play_game(flux_deck);
+	play_game(selected_card, computer_card);
 }
 
-void play_game(vector <Card*>& flux_deck) {
-	Card* computer_card = flux_deck[0];
-	Card* human_card = flux_deck[1];
+void play_game(Card* human_card, Card* computer_card) {
 
 	int computer_value = get_card_value(computer_card->value);
 	int human_value = get_card_value(human_card->value);
