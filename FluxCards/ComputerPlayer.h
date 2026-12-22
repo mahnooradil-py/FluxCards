@@ -4,6 +4,6 @@
 class ComputerPlayer : public Player
 {
 public:
-	void pickCard();
+	void pickCard() override;
 };
 

@@ -3,6 +3,6 @@
 class HumanPlayer : public Player
 {
 public:
-	void pickCard();
+	void pickCard() override;
 };
 

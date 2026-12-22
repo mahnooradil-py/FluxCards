@@ -7,6 +7,6 @@ private:
 public:
 	int getScore() const;
 	void addScore(int points);
-	virtual ~Player() = default;
+	virtual void pickCard() = 0;
 };
 
