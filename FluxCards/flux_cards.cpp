@@ -95,7 +95,7 @@ int main()
 		<< (computer_card->charge ? "Positive" : "Negative")
 		<< " charge" << endl;
 
-	int round_number = 1;
+	int round_number = 2;
 
 	cout << "\nRound " << round_number << endl;
 
@@ -112,6 +112,13 @@ void play_game(Card* human_card, Card* computer_card, int round_number) {
 
 		human_value--;
 		computer_value--;
+	}
+
+	else {
+		cout << "Even round: Increasing both card values by 1" << endl;
+
+		human_value++;
+		computer_value++;
 	}
 
 	cout << "Adjusted human value: " << human_value << endl;
