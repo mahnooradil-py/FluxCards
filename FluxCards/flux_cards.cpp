@@ -22,7 +22,7 @@ char get_value();
 void create_deck(vector <Card*>& flux_deck);
 void shuffle_cards(vector <Card*>& flux_deck);
 void test_shuffle(vector <Card*>& flux_deck); //this function is only for demo purposes
-void play_game(Card* human_card, Card* computer_card);
+void play_game(Card* human_card, Card* computer_card, int round_number);
 int get_card_value(char card_value);
 
 
@@ -95,13 +95,28 @@ int main()
 		<< (computer_card->charge ? "Positive" : "Negative")
 		<< " charge" << endl;
 
-	play_game(selected_card, computer_card);
+	int round_number = 1;
+
+	cout << "\nRound " << round_number << endl;
+
+	play_game(selected_card, computer_card, round_number);
 }
 
 void play_game(Card* human_card, Card* computer_card) {
 
 	int computer_value = get_card_value(computer_card->value);
 	int human_value = get_card_value(human_card->value);
+
+	if (round_number % 2 != 0) {
+		cout << "Odd round: Reducing both card values by 1" << endl;
+
+		human_value--;
+		computer_value;
+	}
+
+	cout << "Adjusted human value: " << human_value << endl;
+	cout << "Adjusted computer value: " << computer_value << endl;
+
 	if (computer_value > human_value) {
 		cout << "Computer wins!";
 	}
