@@ -102,7 +102,7 @@ int main()
 	play_game(selected_card, computer_card, round_number);
 }
 
-void play_game(Card* human_card, Card* computer_card) {
+void play_game(Card* human_card, Card* computer_card, int round_number) {
 
 	int computer_value = get_card_value(computer_card->value);
 	int human_value = get_card_value(human_card->value);
@@ -111,7 +111,7 @@ void play_game(Card* human_card, Card* computer_card) {
 		cout << "Odd round: Reducing both card values by 1" << endl;
 
 		human_value--;
-		computer_value;
+		computer_value--;
 	}
 
 	cout << "Adjusted human value: " << human_value << endl;
