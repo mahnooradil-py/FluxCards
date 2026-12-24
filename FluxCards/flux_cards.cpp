@@ -22,7 +22,7 @@ char get_value();
 void create_deck(vector <Card*>& flux_deck);
 void shuffle_cards(vector <Card*>& flux_deck);
 void test_shuffle(vector <Card*>& flux_deck); //this function is only for demo purposes
-void play_game(Card* human_card, Card* computer_card, int round_number);
+void play_game(Card* human_card, Card* computer_card, int round_number, Player& human, Player& computer);
 int get_card_value(char card_value);
 
 
@@ -95,19 +95,18 @@ int main()
 		<< (computer_card->charge ? "Positive" : "Negative")
 		<< " charge" << endl;
 
-	int round_number = 2;
+	int round_number = 1;
 
 	cout << "\nRound " << round_number << endl;
 
-	/*play_game(selected_card, computer_card, round_number);*/
-	Card test_human = { 'C', "Mercury", true };
-	Card test_computer = { 'E', "Mars", false };
+	play_game(selected_card, computer_card, round_number, human, computer);
 
-	play_game(&test_human, &test_computer, round_number);
-
+	cout << "\nScore after Round " << round_number << endl;
+	cout << "Human score: " << human.getScore() << endl;
+	cout << "Computer score: " << computer.getScore() << endl;
 }
 
-void play_game(Card* human_card, Card* computer_card, int round_number) {
+void play_game(Card* human_card, Card* computer_card, int round_number, Player& human, Player& computer) {
 
 	int computer_value = get_card_value(computer_card->value);
 	int human_value = get_card_value(human_card->value);
@@ -138,11 +137,13 @@ void play_game(Card* human_card, Card* computer_card, int round_number) {
 
 	if (human_value < 1 || human_value > 5) {
 		cout << "Human automatically loses. Computer wins!" << endl;
+		computer.addScore(1);
 		return;
 	}
 
 	if (computer_value < 1 || computer_value > 5) {
 		cout << "Computer automatically loses. Human wins!" << endl;
+		human.addScore(1);
 		return;
 	}
 
