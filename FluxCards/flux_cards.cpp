@@ -95,12 +95,12 @@ int main()
 		<< (computer_card->charge ? "Positive" : "Negative")
 		<< " charge" << endl;
 
-	int round_number = 1;
+	int round_number = 2;
 
 	cout << "\nRound " << round_number << endl;
 
-	Card test_human = { 'A', "Mercury", true };
-	Card test_computer = { 'A', "Mars", false };
+	Card test_human = { 'E', "Mercury", true };
+	Card test_computer = { 'E', "Mars", false };
 
 	play_game(&test_human, &test_computer, round_number);
 }
