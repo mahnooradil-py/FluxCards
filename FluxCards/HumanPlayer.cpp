@@ -33,5 +33,5 @@ Card* HumanPlayer::pickCard(const std::vector<Card*>& hand)
 	}
 
 	std::cout << "You selected card number: " << choice << std::endl;
-	return hand[choice -1];
+	return hand[choice - 1];
 }

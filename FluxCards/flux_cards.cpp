@@ -95,11 +95,14 @@ int main()
 		<< (computer_card->charge ? "Positive" : "Negative")
 		<< " charge" << endl;
 
-	int round_number = 2;
+	int round_number = 1;
 
 	cout << "\nRound " << round_number << endl;
 
-	play_game(selected_card, computer_card, round_number);
+	Card test_human = { 'A', "Mercury", true };
+	Card test_computer = { 'A', "Mars", false };
+
+	play_game(&test_human, &test_computer, round_number);
 }
 
 void play_game(Card* human_card, Card* computer_card, int round_number) {
@@ -123,6 +126,13 @@ void play_game(Card* human_card, Card* computer_card, int round_number) {
 
 	cout << "Adjusted human value: " << human_value << endl;
 	cout << "Adjusted computer value: " << computer_value << endl;
+
+	if ((human_value < 1 && computer_value < 1) ||
+		(human_value > 5 && computer_value > 5)) {
+
+		cout << "Automatic draw! Neither player scores a point." << endl;
+		return;
+	}
 
 	if (computer_value > human_value) {
 		cout << "Computer wins!";
