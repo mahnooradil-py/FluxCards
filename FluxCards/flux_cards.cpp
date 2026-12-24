@@ -99,10 +99,12 @@ int main()
 
 	cout << "\nRound " << round_number << endl;
 
-	Card test_human = { 'E', "Mercury", true };
+	/*play_game(selected_card, computer_card, round_number);*/
+	Card test_human = { 'C', "Mercury", true };
 	Card test_computer = { 'E', "Mars", false };
 
 	play_game(&test_human, &test_computer, round_number);
+
 }
 
 void play_game(Card* human_card, Card* computer_card, int round_number) {
@@ -131,6 +133,16 @@ void play_game(Card* human_card, Card* computer_card, int round_number) {
 		(human_value > 5 && computer_value > 5)) {
 
 		cout << "Automatic draw! Neither player scores a point." << endl;
+		return;
+	}
+
+	if (human_value < 1 || human_value > 5) {
+		cout << "Human automatically loses. Computer wins!" << endl;
+		return;
+	}
+
+	if (computer_value < 1 || computer_value > 5) {
+		cout << "Computer automatically loses. Human wins!" << endl;
 		return;
 	}
 
