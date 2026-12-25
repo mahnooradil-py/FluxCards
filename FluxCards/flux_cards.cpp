@@ -24,6 +24,7 @@ void shuffle_cards(vector <Card*>& flux_deck);
 void test_shuffle(vector <Card*>& flux_deck); //this function is only for demo purposes
 void play_game(Card* human_card, Card* computer_card, int round_number, Player& human, Player& computer);
 int get_card_value(char card_value);
+int get_suit_value(string);
 
 
 
@@ -146,6 +147,12 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 		human.addScore(1);
 		return;
 	}
+	int human_suit = get_suit_value(human_card->suit);
+	int computer_suit = get_suit_value(computer_card->suit);
+
+	cout << "\nStage 2: Suit comparison" << endl;
+	cout << "Human suit value: " << human_suit << endl;
+	cout << "Computer suit value: " << computer_suit << endl;
 
 	if (computer_value > human_value) {
 		cout << "Computer wins!";
@@ -179,6 +186,26 @@ int get_card_value(char the_card_value) {
 		break;
 	}
 	return int_value;
+}
+
+int get_suit_value(string suit) {
+	if (suit == "Mercury") {
+		return 0;
+	}
+	else if (suit == "Venus") {
+		return 1;
+	}
+	else if (suit == "Mars") {
+		return 2;
+	}
+	else if (suit == "Jupiter") {
+		return 3;
+	}
+	else if (suit == "Saturn") {
+		return 4;
+	}
+
+	return -1;
 }
 
 void create_deck(vector <Card*>& flux_deck) {
