@@ -154,6 +154,35 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 	cout << "Human suit value: " << human_suit << endl;
 	cout << "Computer suit value: " << computer_suit << endl;
 
+	int suit_difference = (computer_suit - human_suit + 5) % 5;
+
+	cout << "Suit difference: " << suit_difference << endl;
+
+	if (suit_difference == 0) {
+		cout << "Same suit: No value adjustment." << endl;
+	}
+
+	else if (suit_difference == 1) {
+		human_value++;
+		cout << "Human narrow suit win: +1 value." << endl;
+	}
+	else if (suit_difference == 4) {
+		computer_value++;
+		cout << "Computer narrow suit win: +1 value." << endl;
+	}
+
+	else if (suit_difference == 2) {
+		human_value += 2;
+		cout << "Human decisive suit win: +2 value." << endl;
+	}
+	else if (suit_difference == 3) {
+		computer_value += 2;
+		cout << "Computer decisive suit win: +2 value." << endl;
+	}
+
+	cout << "\nValues after Stage 2:" << endl;
+	cout << "Human card value: " << human_value << endl;
+	cout << "Computer card value: " << computer_value << endl;
 	if (computer_value > human_value) {
 		cout << "Computer wins!";
 	}
