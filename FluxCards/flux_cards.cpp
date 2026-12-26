@@ -72,45 +72,51 @@ int main()
 	cout << "Human hand: " << human_hand.size() << endl;
 	cout << "Computer hand: " << computer_hand.size() << endl;
 
-	Player* currentPlayer = &human;
-	Card* selected_card = currentPlayer->pickCard(human_hand);
-
-	if (selected_card == nullptr) {
-		return 0;
-	}
-
-	currentPlayer = &computer;
-	Card* computer_card = currentPlayer->pickCard(computer_hand);
-
-	if (computer_card == nullptr) {
-		return 0;
-	}
-
-	cout << "Your selected card: " << selected_card->value
-	<< " of " << selected_card->suit << " with a "
-	<< (selected_card->charge ? "Positive" : "Negative")
-	<< " charge" << endl;
-
-	cout << "Computer selected card: " << computer_card->value
-		<< " of " << computer_card->suit << " with a "
-		<< (computer_card->charge ? "Positive" : "Negative")
-		<< " charge" << endl;
-
 	int round_number = 1;
-
-	cout << "\nRound " << round_number << endl;
-
-	play_game(selected_card, computer_card, round_number, human, computer);
-	/*Card test_human = { 'C', "Mercury", false };
-	Card test_computer = { 'D', "Venus", true };
 	
-	cout << "\nControlled test: C Mercury Negative vs D Venus Positive" << endl;
+	while (round_number <= 2) {
 
-	play_game(&test_human, &test_computer, round_number, human, computer);*/
+		Player* currentPlayer = &human;
 
-	cout << "\nScore after Round " << round_number << endl;
-	cout << "Human score: " << human.getScore() << endl;
-	cout << "Computer score: " << computer.getScore() << endl;
+		Card* selected_card = currentPlayer->pickCard(human_hand);
+
+		if (selected_card == nullptr) {
+			return 0;
+		}
+
+		currentPlayer = &computer;
+		Card* computer_card = currentPlayer->pickCard(computer_hand);
+
+		if (computer_card == nullptr) {
+			return 0;
+		}
+
+		cout << "Your selected card: " << selected_card->value
+			<< " of " << selected_card->suit << " with a "
+			<< (selected_card->charge ? "Positive" : "Negative")
+			<< " charge" << endl;
+
+		cout << "Computer selected card: " << computer_card->value
+			<< " of " << computer_card->suit << " with a "
+			<< (computer_card->charge ? "Positive" : "Negative")
+			<< " charge" << endl;
+
+		cout << "\nRound " << round_number << endl;
+
+		play_game(selected_card, computer_card, round_number, human, computer);
+		/*Card test_human = { 'C', "Mercury", false };
+		Card test_computer = { 'D', "Venus", true };
+
+		cout << "\nControlled test: C Mercury Negative vs D Venus Positive" << endl;
+
+		play_game(&test_human, &test_computer, round_number, human, computer);*/
+
+		cout << "\nScore after Round " << round_number << endl;
+		cout << "Human score: " << human.getScore() << endl;
+		cout << "Computer score: " << computer.getScore() << endl;
+
+		round_number++;
+	}
 }
 
 void play_game(Card* human_card, Card* computer_card, int round_number, Player& human, Player& computer) {
