@@ -74,7 +74,7 @@ int main()
 
 	int round_number = 1;
 	
-	while (round_number <= 2) {
+	while (!human_hand.empty() && !computer_hand.empty()) {
 
 		Player* currentPlayer = &human;
 
@@ -127,7 +127,23 @@ int main()
 
 		round_number++;
 	}
+	cout << "\nGame Over!" << endl;
+
+	cout << "Final human score: " << human.getScore() << endl;
+	cout << "Final computer score: " << computer.getScore() << endl;
+
+	if (human.getScore() > computer.getScore()) {
+		cout << "Human wins the game!" << endl;
+	}
+	else if (computer.getScore() > human.getScore()) {
+		cout << "Computer wins the game!" << endl;
+	}
+	else {
+		cout << "The game is a draw!" << endl;
+	}
 }
+
+
 
 void play_game(Card* human_card, Card* computer_card, int round_number, Player& human, Player& computer) {
 
