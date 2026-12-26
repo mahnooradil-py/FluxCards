@@ -101,6 +101,12 @@ int main()
 	cout << "\nRound " << round_number << endl;
 
 	play_game(selected_card, computer_card, round_number, human, computer);
+	/*Card test_human = { 'C', "Mercury", false };
+	Card test_computer = { 'D', "Venus", true };
+	
+	cout << "\nControlled test: C Mercury Negative vs D Venus Positive" << endl;
+
+	play_game(&test_human, &test_computer, round_number, human, computer);*/
 
 	cout << "\nScore after Round " << round_number << endl;
 	cout << "Human score: " << human.getScore() << endl;
@@ -209,6 +215,32 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 
 			human.addScore(1);
 			computer.addScore(1);
+		}
+
+		else if (round_number % 2 != 0) {
+			cout << "Odd round: Negative charge wins." << endl;
+
+			if (human_card->charge == false) {
+				cout << "Human wins!" << endl;
+				human.addScore(1);
+			}
+			else {
+				cout << "Computer wins!" << endl;
+				computer.addScore(1);
+			}
+		}
+
+		else {
+			cout << "Even round: Positive charge wins." << endl;
+
+			if (human_card->charge == true) {
+				cout << "Human wins!" << endl;
+				human.addScore(1);
+			}
+			else {
+				cout << "Computer wins!" << endl;
+				computer.addScore(1);
+			}
 		}
 	}
 }
