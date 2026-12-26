@@ -183,11 +183,16 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 	cout << "\nValues after Stage 2:" << endl;
 	cout << "Human card value: " << human_value << endl;
 	cout << "Computer card value: " << computer_value << endl;
+
+	cout << "\nStage 3: Final comparison" << endl;
+
 	if (computer_value > human_value) {
 		cout << "Computer wins!";
+		computer.addScore(1);
 	}
 	else if (human_value > computer_value) {
 		cout << "Human wins!";
+		human.addScore(1);
 	}
 	else {
 		cout << "A draw!";
