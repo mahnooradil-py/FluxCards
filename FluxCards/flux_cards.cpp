@@ -195,7 +195,21 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 		human.addScore(1);
 	}
 	else {
-		cout << "A draw!";
+		cout << "Both cards have equal values." << endl;
+		cout << "Comparing card charges..." << endl;
+
+		cout << "Human charge: "
+			<< (human_card->charge ? "Positive" : "Negative") << endl;
+
+		cout << "Computer charge: "
+			<< (computer_card->charge ? "Positive" : "Negative") << endl;
+
+		if (human_card->charge == computer_card->charge) {
+			cout << "Same charge: A draw!" << endl;
+
+			human.addScore(1);
+			computer.addScore(1);
+		}
 	}
 }
 
