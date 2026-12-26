@@ -115,6 +115,16 @@ int main()
 		cout << "Human score: " << human.getScore() << endl;
 		cout << "Computer score: " << computer.getScore() << endl;
 
+		human_hand.erase(remove(human_hand.begin(),
+			human_hand.end(), selected_card), human_hand.end());
+
+		cout << "Human cards remaining: " << human_hand.size() << endl;
+
+		computer_hand.erase(remove(computer_hand.begin(),
+			computer_hand.end(), computer_card), computer_hand.end());
+
+		cout << "Computer cards remaining: " << computer_hand.size() << endl;
+
 		round_number++;
 	}
 }
