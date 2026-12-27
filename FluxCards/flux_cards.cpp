@@ -9,6 +9,7 @@
 #include <set>
 #include <random>
 #include <limits>
+#include <crtdbg.h>
 #include "Player.h"
 #include "HumanPlayer.h"
 #include "ComputerPlayer.h"
@@ -30,6 +31,7 @@ int get_suit_value(string);
 
 int main()
 {
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 
 	// Get a different random number each time the program runs
 	srand(static_cast<unsigned int>(time(0)));
@@ -81,14 +83,16 @@ int main()
 		Card* selected_card = currentPlayer->pickCard(human_hand);
 
 		if (selected_card == nullptr) {
-			return 0;
+			cout << "\nGame ended early." << endl;
+			break;
 		}
 
 		currentPlayer = &computer;
 		Card* computer_card = currentPlayer->pickCard(computer_hand);
 
 		if (computer_card == nullptr) {
-			return 0;
+			cout << "\nGame ended early." << endl;
+			break;
 		}
 
 		cout << "Your selected card: " << selected_card->value
@@ -127,20 +131,33 @@ int main()
 
 		round_number++;
 	}
-	cout << "\nGame Over!" << endl;
+	if (human_hand.empty() && computer_hand.empty()) {
 
-	cout << "Final human score: " << human.getScore() << endl;
-	cout << "Final computer score: " << computer.getScore() << endl;
+		cout << "\nGame Over!" << endl;
+		cout << "Final human score: " << human.getScore() << endl;
+		cout << "Final computer score: " << computer.getScore() << endl;
 
-	if (human.getScore() > computer.getScore()) {
-		cout << "Human wins the game!" << endl;
+		if (human.getScore() > computer.getScore()) {
+			cout << "Human wins the game!" << endl;
+		}
+		else if (computer.getScore() > human.getScore()) {
+			cout << "Computer wins the game!" << endl;
+		}
+		else {
+			cout << "The game is a draw!" << endl;
+		}
 	}
-	else if (computer.getScore() > human.getScore()) {
-		cout << "Computer wins the game!" << endl;
+
+	human_hand.clear();
+	computer_hand.clear();
+
+	for (Card* card : flux_deck) {
+		delete card;
 	}
-	else {
-		cout << "The game is a draw!" << endl;
-	}
+	flux_deck.clear();
+
+	cout << "\nCard memory released." << endl;
+	cout << "Deck pointers remaining: " << flux_deck.size() << endl;
 }
 
 
