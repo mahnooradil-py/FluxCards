@@ -1,28 +1,24 @@
-// flux_cards_start.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+// flux_cards.cpp : Main entry point for the Flux Deck game.
 
-#include <iostream>
-#include <cstdlib> // Needed for rand() and srand()
-#include <ctime>   // Needed for time()
+#include <iostream> // Console input and output
 #include <vector> //need for vectors
-#include <algorithm> //needed for the random shuffle
-#include <set>
-#include <random>
-#include <limits>
-#include <crtdbg.h>
-#include "Player.h"
+#include <algorithm> //Required for shuffle and remove operations
+#include <set> //Verify unique card combinations
+#include <random>  // Random number generation for card shuffling
+#include <string>
+#include <crtdbg.h> // Microsoft debug memory leak detection
+
+// Project header files
+#include "Player.h" // Abstract base class for players
 #include "HumanPlayer.h"
 #include "ComputerPlayer.h"
-#include "Card.h"
+#include "Card.h" // Card structure definition
 
 using namespace std;
 
 bool get_charge(int counter);
-string get_suit();
-char get_value();
 void create_deck(vector <Card*>& flux_deck);
 void shuffle_cards(vector <Card*>& flux_deck);
-void test_shuffle(vector <Card*>& flux_deck); //this function is only for demo purposes
 void play_game(Card* human_card, Card* computer_card, int round_number, Player& human, Player& computer);
 int get_card_value(char card_value);
 int get_suit_value(string);
@@ -31,27 +27,34 @@ int get_suit_value(string);
 
 int main()
 {
+	// Enable automatic memory leak detection in Debug mode
 	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 
-	// Get a different random number each time the program runs
-	srand(static_cast<unsigned int>(time(0)));
+	cout << "\n=== Welcome to Flux Deck ===" << endl;
+	cout << "Human vs Computer\n" << endl;
+
+	// Create human and computer player objects
 	HumanPlayer human;
 	ComputerPlayer computer;
+
 	cout << "Human score: " << human.getScore() << endl;
 
 	cout << "Computer score: " << computer.getScore() << endl;
 
-	//create a vector of pointers to a card struct
-	//in real life we do not make copies of cards as we play, so it makes sense to use pointers
+	//Store pointers to dynamically allocated card objects
+	//Use pointers to avoid unnecessary copies of cards during gameplay
 	vector<Card*> flux_deck;
 
 	//populate the vector with cards
 	create_deck(flux_deck);
 
+	// Store pointers to the cards dealt to each player
 	vector<Card*> human_hand;
 	vector<Card*> computer_hand;
 
 	cout << "Total cards: " << flux_deck.size() << endl;
+
+	// Check for duplicate cards using a set
 	set<string> unique_cards;
 
 	for (Card* card : flux_deck) {
@@ -63,7 +66,8 @@ int main()
 
 	shuffle_cards(flux_deck);
 
-	for (int i = 0; i < flux_deck.size(); i++) {
+	// Deal cards alternately to the human and computer players
+	for (std::size_t i = 0; i < flux_deck.size(); i++) {
 		if (i % 2 == 0) {
 			human_hand.push_back(flux_deck[i]);
 			}
@@ -76,12 +80,15 @@ int main()
 
 	int round_number = 1;
 	
+	// Continue playing while both players have cards remaining
 	while (!human_hand.empty() && !computer_hand.empty()) {
 
+		// Use a base class pointer for polymorphic card selection
 		Player* currentPlayer = &human;
 
 		Card* selected_card = currentPlayer->pickCard(human_hand);
 
+		// Exit the game loop safely if no card is selected
 		if (selected_card == nullptr) {
 			cout << "\nGame ended early." << endl;
 			break;
@@ -95,6 +102,7 @@ int main()
 			break;
 		}
 
+		// Reveal both cards only after both players have selected
 		cout << "Your selected card: " << selected_card->value
 			<< " of " << selected_card->suit << " with a "
 			<< (selected_card->charge ? "Positive" : "Negative")
@@ -108,17 +116,12 @@ int main()
 		cout << "\nRound " << round_number << endl;
 
 		play_game(selected_card, computer_card, round_number, human, computer);
-		/*Card test_human = { 'C', "Mercury", false };
-		Card test_computer = { 'D', "Venus", true };
-
-		cout << "\nControlled test: C Mercury Negative vs D Venus Positive" << endl;
-
-		play_game(&test_human, &test_computer, round_number, human, computer);*/
 
 		cout << "\nScore after Round " << round_number << endl;
 		cout << "Human score: " << human.getScore() << endl;
 		cout << "Computer score: " << computer.getScore() << endl;
 
+		// Remove played card pointers without deleting the card objects
 		human_hand.erase(remove(human_hand.begin(),
 			human_hand.end(), selected_card), human_hand.end());
 
@@ -131,6 +134,8 @@ int main()
 
 		round_number++;
 	}
+
+	// Announce the overall result only after a complete game
 	if (human_hand.empty() && computer_hand.empty()) {
 
 		cout << "\nGame Over!" << endl;
@@ -148,12 +153,16 @@ int main()
 		}
 	}
 
+	// Clear non-owning card pointers before deleting the card objects
 	human_hand.clear();
 	computer_hand.clear();
 
+	// Release all dynamically allocated card objects
 	for (Card* card : flux_deck) {
 		delete card;
 	}
+
+	// Remove dangling pointers from the deck after deleting the cards
 	flux_deck.clear();
 
 	cout << "\nCard memory released." << endl;
@@ -167,6 +176,7 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 	int computer_value = get_card_value(computer_card->value);
 	int human_value = get_card_value(human_card->value);
 
+	// Stage 1: Adjust both card values according to the round number
 	if (round_number % 2 != 0) {
 		cout << "Odd round: Reducing both card values by 1" << endl;
 
@@ -184,6 +194,7 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 	cout << "Adjusted human value: " << human_value << endl;
 	cout << "Adjusted computer value: " << computer_value << endl;
 
+	// Check automatic draws before individual losses
 	if ((human_value < 1 && computer_value < 1) ||
 		(human_value > 5 && computer_value > 5)) {
 
@@ -202,6 +213,8 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 		human.addScore(1);
 		return;
 	}
+
+	// Stage 2: Compare card suits using their circular order
 	int human_suit = get_suit_value(human_card->suit);
 	int computer_suit = get_suit_value(computer_card->suit);
 
@@ -209,6 +222,7 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 	cout << "Human suit value: " << human_suit << endl;
 	cout << "Computer suit value: " << computer_suit << endl;
 
+	// Calculate the circular distance between suits using modulo arithmetic
 	int suit_difference = (computer_suit - human_suit + 5) % 5;
 
 	cout << "Suit difference: " << suit_difference << endl;
@@ -239,6 +253,7 @@ void play_game(Card* human_card, Card* computer_card, int round_number, Player& 
 	cout << "Human card value: " << human_value << endl;
 	cout << "Computer card value: " << computer_value << endl;
 
+	// Stage 3: Compare adjusted card values and use charges to resolve ties
 	cout << "\nStage 3: Final comparison" << endl;
 
 	if (computer_value > human_value) {
@@ -299,7 +314,7 @@ int get_card_value(char the_card_value) {
 
 	switch (the_card_value) {
 	case 'A':
-		int_value = 1 ;
+		int_value = 1;
 		break;
 	case 'B':
 		int_value = 2;
@@ -343,6 +358,7 @@ void create_deck(vector <Card*>& flux_deck) {
 	string suits[5] = { "Mercury", "Venus", "Mars", "Jupiter", "Saturn" };
 	char value;
 
+	// Generate all 50 unique combinations of values, suits and charges
 	for (int i = 0; i < 50; i++) {
 
 		value = 'A' + (i / 2) % 5;
@@ -355,33 +371,12 @@ void create_deck(vector <Card*>& flux_deck) {
 	}
 }
 
-void test_shuffle(vector <Card*>& flux_deck) {
-	//notice the two different ways of writing the values of the cards
-	for (int i = 0; i < 5; i++) {
-		cout << flux_deck[i]->value << " of " << (*flux_deck[i]).suit << " with a " << (flux_deck[i]->charge ? "Positive" : "Negative") << " charge" << endl;
-	}
-}
-
-//we send in a vector of points - no need to return a value
+//Pass the vector of card pointers by reference to shuffle it directly
 void shuffle_cards(vector <Card*>& flux_deck) {
+	// Randomise the deck order using a modern random number generator
 	random_device rd;
 	mt19937 generator(rd());
 	shuffle(flux_deck.begin(), flux_deck.end(), generator);
-}
-
-//return the value for each card
-char get_value() {
-	char values[5] = { 'A', 'B', 'C', 'D', 'E'};
-	int randomNum = rand() % 5;
-	return values[randomNum];
-}
-
-//return the suit for each card
-string get_suit() {
-	string suits[5] = { "Mercury", "Venus", "Mars", "Jupiter", "Saturn"};
-	// Generate a random number between 0 and 4
-	int randomNum = rand() % 5;
-	return suits[randomNum];
 }
 
 //get the charge for each card

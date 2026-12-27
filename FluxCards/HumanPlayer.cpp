@@ -22,7 +22,10 @@ Card* HumanPlayer::pickCard(const std::vector<Card*>& hand)
 	std::cout << "\nSelect a card number: ";
 	std::cin >> choice;
 
+	// Validate input and prevent out-of-range card selection
 	while (std::cin.fail() || choice < 1 || choice > static_cast<int>(hand.size())) {
+		
+		// Return a null pointer if the input stream ends
 		if (std::cin.eof()) {
 			return nullptr;
 		}
@@ -33,5 +36,7 @@ Card* HumanPlayer::pickCard(const std::vector<Card*>& hand)
 	}
 
 	std::cout << "You selected card number: " << choice << std::endl;
+
+	// Return a pointer to the selected card without copying it
 	return hand[choice - 1];
 }
